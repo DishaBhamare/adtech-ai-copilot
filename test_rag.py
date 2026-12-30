@@ -18,12 +18,17 @@ for chunk in chunks:
         "embedding": embedding
     })
 
-question = "What is the average CPM in India?"
+question = "How does real-time bidding work?"
 
 retrieved_chunks = retrieve_relevant_chunks(
     question,
     documents
 )
+print("\nRetrieved chunks:", len(retrieved_chunks))
+
+for chunk in retrieved_chunks:
+    print("\nScore:", chunk["score"])
+    print("Text:", chunk["text"])
 
 answer = generate_answer(
     question,
