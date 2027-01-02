@@ -1,48 +1,106 @@
 # AdTech AI Copilot 🚀
 
-An AI-powered assistant designed to help advertising technology teams understand AdTech concepts, explore advertising metrics, and retrieve information efficiently.
+An AI-powered assistant designed to help advertising technology teams understand AdTech concepts, retrieve information from technical documents, and analyze advertising campaign performance.
 
 ## 📌 About the Project
 
-AdTech AI Copilot is a Generative AI project focused on exploring how Large Language Models (LLMs) can assist advertising technology teams.
+AdTech AI Copilot is a Generative AI application that explores how Large Language Models (LLMs), Retrieval-Augmented Generation (RAG), and function calling can be used to solve practical problems in the AdTech domain.
 
-The goal is to build an intelligent assistant that can answer AdTech-related questions, retrieve information from technical documents, and analyze advertising campaign performance.
+The application combines document-based knowledge retrieval with data-driven campaign analysis, allowing users to ask questions about advertising concepts and campaign performance through an interactive chat interface.
 
-The project is being developed as a learning prototype using Google's Gemini API.
+Built using Python, Streamlit, Google's Gemini API, and MongoDB Atlas.
 
 ## 🛠️ Tech Stack
 
 - **Programming Language:** Python
 - **Frontend:** Streamlit
 - **LLM:** Google Gemini API
+- **Database:** MongoDB Atlas
+- **Data Processing:** Pandas
+- **PDF Processing:** PyPDF
+- **Embeddings:** Gemini API
 - **Version Control:** Git & GitHub
 
 ## ✅ Features Implemented
 
-- Integrated Google Gemini API for AI-generated responses.
-- Configured system instructions to specialize the assistant in AdTech.
-- Implemented conversation history.
-- Added session-based memory using Streamlit Session State.
-- Built an interactive chat interface.
-- Added basic error handling for API requests.
+### 1. AI-Powered AdTech Assistant
+- Integrated Google Gemini API.
+- Built an interactive chat interface using Streamlit.
+- Implemented conversation history and session-based memory.
+- Added question rewriting to support contextual follow-up questions.
 
-## 🚧 Upcoming Features
+### 2. Document-Based Question Answering (RAG)
+- Upload AdTech PDF documents.
+- Extract text and divide documents into smaller chunks.
+- Generate embeddings for document chunks.
+- Store document data and embeddings in MongoDB Atlas.
+- Retrieve relevant chunks using cosine similarity.
+- Generate context-grounded answers using Gemini.
+- Display document references and page information.
 
-- Retrieval-Augmented Generation (RAG) for answering questions using AdTech documents.
-- Document upload and information retrieval.
-- Embeddings and vector search.
-- Campaign performance analysis using CSV datasets.
-- Function calling for accurate advertising metric calculations.
-- Source-based answers and hallucination control.
+### 3. Campaign Analytics
+- Upload campaign performance data through CSV files.
+- Calculate CTR, CPC, and CPM.
+- Display campaign performance data and visualizations.
+- Identify campaigns with the highest or lowest metrics.
+- Compare campaign performance.
 
-## 💡 Key Concepts Being Explored
+### 4. Function Calling
+Implemented Gemini function calling with backend functions for:
+- Campaign insights.
+- Individual campaign details.
+- Campaign comparisons.
+- Campaign recommendations.
+- Campaign summaries.
+
+This allows numerical campaign calculations to be handled by Python functions rather than relying entirely on LLM-generated calculations.
+
+### 5. Combined Question Answering
+- Route questions to document data, campaign data, or both.
+- Combine retrieved document information with campaign analytics.
+- Handle questions involving both advertising concepts and campaign metrics.
+
+## 🧠 Key Concepts Explored
 
 - Generative AI and Large Language Models
 - Prompt Engineering
 - Retrieval-Augmented Generation (RAG)
-- Embeddings and Vector Databases
-- Function Calling
+- Text Chunking and Embeddings
+- Cosine Similarity and Semantic Retrieval
+- Vector Databases
+- LLM Function Calling
+- Conversation Memory
 - Hallucination Control
+- Contextual Question Rewriting
+
+## 📁 Project Structure
+
+```text
+adtech-ai-copilot/
+│
+├── data/
+│   ├── datasets/
+│   └── documents/
+│
+├── services/
+│   ├── answer_service.py
+│   ├── campaign_ai.py
+│   ├── campaign_analytics.py
+│   ├── campaign_tools.py
+│   ├── combined_answer.py
+│   ├── database.py
+│   ├── document_processor.py
+│   ├── embedding_service.py
+│   ├── question_rewriter.py
+│   ├── retrieval.py
+│   ├── similarity.py
+│   └── source_router.py
+│
+├── app.py
+├── requirements.txt
+├── README.md
+└── .gitignore
+```
 
 ## ⚙️ Run Locally
 
@@ -58,25 +116,33 @@ The project is being developed as a learning prototype using Google's Gemini API
    cd adtech-ai-copilot
    ```
 
-3. Create and activate a virtual environment:
+3. Create a virtual environment:
 
    ```bash
    python -m venv venv
    ```
 
-4. Install dependencies:
+4. Activate the virtual environment:
+
+   **Windows:**
+   ```bash
+   venv\Scripts\activate
+   ```
+
+5. Install dependencies:
 
    ```bash
    pip install -r requirements.txt
    ```
 
-5. Create a `.env` file in the project root and add your Gemini API key:
+6. Create a `.env` file in the project root:
 
    ```env
-   GEMINI_API_KEY=your_api_key_here
+   GEMINI_API_KEY=your_gemini_api_key
+   MONGODB_URI=your_mongodb_connection_string
    ```
 
-6. Run the Streamlit application:
+7. Run the application:
 
    ```bash
    streamlit run app.py
@@ -84,7 +150,7 @@ The project is being developed as a learning prototype using Google's Gemini API
 
 ## 🎯 Project Goal
 
-To explore practical applications of Generative AI in the AdTech domain by building an assistant that combines document-based knowledge retrieval with data-driven campaign analysis.
+To explore practical applications of Generative AI in advertising technology by developing an assistant that combines document-based knowledge retrieval, LLM-powered responses, and data-driven campaign analytics.
 
 ---
 

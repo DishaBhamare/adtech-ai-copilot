@@ -11,11 +11,12 @@ chunks = chunk_text(content)
 documents = []
 
 for chunk in chunks:
-    embedding = generate_embedding(chunk)
+    embedding = generate_embedding(chunk["text"])
 
     documents.append({
-        "text": chunk,
-        "embedding": embedding
+        "text": chunk["text"],
+        "embedding": embedding,
+        "page": chunk["page"]
     })
 
 question = "How does real-time bidding work?"

@@ -1,41 +1,64 @@
-import re
 
+import re
 from pypdf import PdfReader
 
 
 def extract_text(pdf_path):
-
     reader = PdfReader(pdf_path)
 
-    text = ""
+    pages = []
 
-    for page in reader.pages:
-        text += page.extract_text()
+    for page_number, page in enumerate(reader.pages, start=1):
+        text = page.extract_text()
 
-    return text
+        if text and text.strip():
+            pages.append({
+                "page": page_number,
+                "text": text.strip()
+            })
+
+    return pages
 
 
+def chunk_text(pages, chunk_size=300, overlap=1):
 
-def chunk_text(text, chunk_size=300, overlap=1):
-    sentences = re.split(r'(?<=[.!?])\s+', text.strip())
+    if chunk_size <= 0:
+        raise ValueError("Chunk size must be greater than zero.")
+
+    if overlap < 0:
+        raise ValueError("Overlap cannot be negative.")
 
     chunks = []
-    current_chunk = []
-    current_length = 0
 
-    for sentence in sentences:
-        sentence_length = len(sentence)
+    for page in pages:
+        sentences = re.split(
+            r'(?<=[.!?])\s+',
+            page["text"].strip()
+        )
 
-        if current_length + sentence_length > chunk_size and current_chunk:
-            chunks.append(" ".join(current_chunk))
+        current_chunk = []
 
-            current_chunk = current_chunk[-overlap:] if overlap else []
-            current_length = sum(len(s) for s in current_chunk)
+        for sentence in sentences:
 
-        current_chunk.append(sentence)
-        current_length += sentence_length
+            candidate = " ".join(current_chunk + [sentence])
 
-    if current_chunk:
-        chunks.append(" ".join(current_chunk))
+            if len(candidate) > chunk_size and current_chunk:
+
+                chunks.append({
+                    "text": " ".join(current_chunk),
+                    "page": page["page"]
+                })
+
+                current_chunk = (
+                    current_chunk[-overlap:] if overlap else []
+                )
+
+            current_chunk.append(sentence)
+
+        if current_chunk:
+            chunks.append({
+                "text": " ".join(current_chunk),
+                "page": page["page"]
+            })
 
     return chunks
